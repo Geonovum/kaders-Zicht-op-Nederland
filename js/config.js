@@ -30,3 +30,14 @@ var respecConfig =
     }
   ]
 }
+if (!organisationConfig) {
+  console.log("organisationConfig not loaded yet!");
+}
+else {
+  const mergedLocalBiblio = {...organisationConfig.localBiblio, ...respecConfig.localBiblio ?? []};
+  const mergedPostProcess = [...(organisationConfig.postProcess ?? []),...(respecConfig.postProcess ?? [])];
+  respecConfig = {...organisationConfig, ...respecConfig, 
+    postProcess: mergedPostProcess, 
+    localBiblio: mergedLocalBiblio};
+}
+document.title = respecConfig.title;
