@@ -32,8 +32,9 @@ jobs:
         run: |
           mkdir public
           cp index.html public
-          # cp READ.me public
           cp HandreikingZoNEcosysteem-2026.pdf public
+          cp *.md public
+          rm public/README.md
           for dir in data media js css; do
             if [[ -d "$dir" ]]; then
               cp -R "$dir" public
