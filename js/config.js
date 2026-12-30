@@ -1,5 +1,7 @@
 // zie: https://geonovum.github.io/handleiding-tooling/ReSpec/ReSpec-publiceren/
-var respecConfig =
+import { loadRespecWithConfiguration } from "https://tools.geostandaarden.nl/respec/config/geonovum-config.mjs";
+
+let respecConfig =
 {
   title: "Handreiking kaders Zicht op Nederland",
   shortName: "zon-kaders",
@@ -29,15 +31,7 @@ var respecConfig =
       companyURL: "https://www.geonovum.nl/"
     }
   ]
-}
-if (!organisationConfig) {
-  console.log("organisationConfig not loaded yet!");
-}
-else {
-  const mergedLocalBiblio = {...organisationConfig.localBiblio, ...respecConfig.localBiblio ?? []};
-  const mergedPostProcess = [...(organisationConfig.postProcess ?? []),...(respecConfig.postProcess ?? [])];
-  respecConfig = {...organisationConfig, ...respecConfig, 
-    postProcess: mergedPostProcess, 
-    localBiblio: mergedLocalBiblio};
-}
-document.title = respecConfig.title;
+};
+
+// 'callback' geonovum-config.mjs
+loadRespecWithConfiguration(respecConfig);
